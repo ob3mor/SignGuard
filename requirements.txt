@@ -1,0 +1,5 @@
+numpy==2.5.3
+Pillow==12.3.0
+torch==2.15.0
+PySide6-Essentials==6.12.1
+reportlab==5.1.0

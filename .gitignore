@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+data/*.zip
+data/*.npz
+data/*.part
+runs/
+tmp/
+*.log
+logs/
+.signguard/
+history.json
+.env
+.env.*
+!.env.example
+
+# Local reports and exports
+*.docx
+*.doc
+*.pdf
