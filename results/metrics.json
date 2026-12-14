@@ -1,0 +1,178 @@
+{
+  "seed": 42,
+  "split": {
+    "train": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      16,
+      17,
+      18,
+      19,
+      21,
+      22,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      35,
+      38,
+      40,
+      41,
+      42,
+      43,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      55
+    ],
+    "validation": [
+      1,
+      12,
+      13,
+      20,
+      23,
+      36,
+      39,
+      44
+    ],
+    "test": [
+      2,
+      3,
+      9,
+      14,
+      15,
+      34,
+      37,
+      54
+    ]
+  },
+  "pairs": [
+    21528,
+    4416,
+    4416
+  ],
+  "chosen": {
+    "epoch": 4,
+    "threshold": 0.66,
+    "validation": 0.7554347826086957
+  },
+  "test": {
+    "accuracy": 0.8283514492753623,
+    "tp": 1903,
+    "tn": 1755,
+    "fp": 453,
+    "fn": 305,
+    "false_accept": 0.20516304347826086,
+    "false_reject": 0.1381340579710145,
+    "f1": 0.8339176161262051
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "threshold": 0.7,
+      "validation": 0.6573822463768116
+    },
+    {
+      "epoch": 2,
+      "threshold": 0.4,
+      "validation": 0.7404891304347826
+    },
+    {
+      "epoch": 3,
+      "threshold": 0.44,
+      "validation": 0.7359601449275363
+    },
+    {
+      "epoch": 4,
+      "threshold": 0.66,
+      "validation": 0.7554347826086957
+    },
+    {
+      "epoch": 5,
+      "threshold": 0.86,
+      "validation": 0.7375452898550725
+    },
+    {
+      "epoch": 6,
+      "threshold": 0.48,
+      "validation": 0.7472826086956522
+    },
+    {
+      "epoch": 7,
+      "threshold": 0.74,
+      "validation": 0.7248641304347826
+    },
+    {
+      "epoch": 8,
+      "threshold": 0.1,
+      "validation": 0.7282608695652174
+    },
+    {
+      "epoch": 9,
+      "threshold": 0.42,
+      "validation": 0.7198822463768116
+    },
+    {
+      "epoch": 10,
+      "threshold": 0.28,
+      "validation": 0.7429800724637681
+    },
+    {
+      "epoch": 11,
+      "threshold": 0.74,
+      "validation": 0.7065217391304348
+    },
+    {
+      "epoch": 12,
+      "threshold": 0.12,
+      "validation": 0.7352807971014492
+    },
+    {
+      "epoch": 13,
+      "threshold": 0.12,
+      "validation": 0.7001811594202898
+    },
+    {
+      "epoch": 14,
+      "threshold": 0.36,
+      "validation": 0.7395833333333334
+    },
+    {
+      "epoch": 15,
+      "threshold": 0.38,
+      "validation": 0.7139945652173914
+    },
+    {
+      "epoch": 16,
+      "threshold": 0.52,
+      "validation": 0.7225996376811594
+    },
+    {
+      "epoch": 17,
+      "threshold": 0.1,
+      "validation": 0.7318840579710145
+    },
+    {
+      "epoch": 18,
+      "threshold": 0.1,
+      "validation": 0.7235054347826086
+    }
+  ]
+}
