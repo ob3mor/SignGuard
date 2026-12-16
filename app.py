@@ -40,6 +40,8 @@ def pdf(path,entry):
     c.drawString(45,765,"SignGuard")
     c.setFont("Helvetica",12)
     c.drawString(46,733,"Computer Vision   /   Signature comparison")
+    c.drawImage(str(ROOT/"assets/mark.png"),470,732,74,74,mask="auto")
+    c.setAuthor("SignGuard")
     c.setFillColorRGB(.08,.16,.21)
     lines=[("Comparison time",entry["time"]),("Input",entry["source"]),
            ("Model similarity",f"{entry['score']:.2%}"),("Validation threshold",f"{THRESHOLD:.0%}"),
@@ -56,7 +58,7 @@ def pdf(path,entry):
                           "Review the original documents and supporting evidence independently.",
                           "The CEDAR test set contained 4,416 pairs from eight target writers.",
                           "453 imitations crossed the threshold and 305 genuine pairs fell below it.",
-                          "No images, names or input paths are stored in this report."]):
+                          "No signature images, subject names or input paths are stored in this report."]):
         c.drawString(45,328-i*21,s)
     c.save()
 
@@ -99,6 +101,9 @@ class Desk(QMainWindow):
             item.clicked.connect(func)
             return item
         header=line()
+        symbol=QLabel()
+        symbol.setPixmap(QPixmap(str(ROOT/"assets/mark.png")).scaledToWidth(42,Qt.SmoothTransformation))
+        header.addWidget(symbol)
         header.addWidget(text("SignGuard","brand"))
         header.addWidget(text("Offline signature comparison","muted"))
         header.addStretch()
