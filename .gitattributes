@@ -1,6 +1,5 @@
 * text=auto eol=lf
-*.pdf binary
 *.png binary
+*.gif binary
 *.pt binary
-*.docx binary
 *.cmd text eol=crlf

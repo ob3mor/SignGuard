@@ -70,6 +70,13 @@ def pdf(path,entry):
                           "453 imitations crossed the threshold and 305 genuine pairs fell below it.",
                           "No signature images, subject names or input paths are stored in this report."]):
         c.drawString(45,328-i*21,s)
+    c.setStrokeColorRGB(.75,.84,.83)
+    c.line(45,91,550,91)
+    c.setFillColorRGB(.02,.32,.28)
+    c.setFont("Helvetica-Bold",10)
+    c.drawString(45,69,"SignGuard")
+    c.setFont("Helvetica",10)
+    c.drawRightString(550,69,"Offline comparison   /   1 of 1")
     c.save()
 
 
@@ -89,7 +96,7 @@ class Desk(QMainWindow):
         self.dark=True
         self.source="Local files"
         self.setWindowTitle("SignGuard")
-        self.setWindowIcon(QIcon(str(ROOT/"assets/mark.svg")))
+        self.setWindowIcon(QIcon(str(ROOT/"assets/mark.png")))
         self.resize(1030,780)
         core=QWidget()
         self.setCentralWidget(core)

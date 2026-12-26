@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="title desc">
+  <title id="title">SignGuard</title>
+  <desc id="desc">Two illustrated ink strokes are drawn and scanned side by side with the SignGuard wordmark.</desc>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="0.3">
+      <stop stop-color="#09171e"/><stop offset="1" stop-color="#09392f"/>
+    </linearGradient>
+    <linearGradient id="sweep">
+      <stop stop-color="#60f1bc" stop-opacity="0"/><stop offset="1" stop-color="#60f1bc" stop-opacity=".2"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#82e7c1" opacity=".2"/>
+    </pattern>
+    <clipPath id="panel"><rect x="703" y="37" width="507" height="246"/></clipPath>
+    <style>
+      text {font-family:'Segoe UI',Arial,sans-serif}
+      .small {font:bold 15px 'Segoe UI',Arial,sans-serif;letter-spacing:3.5px}
+      .ink {stroke-linecap:round;stroke-linejoin:round;stroke-width:4.7;fill:none;stroke-dasharray:1 1}
+      @media (prefers-reduced-motion:no-preference) {
+        .one {animation:trace 7s ease-in-out infinite}
+        .two {animation:traceNext 7s ease-in-out infinite}
+        .scan {animation:scan 7s ease-in-out infinite}
+        .status {animation:pulse 3s ease-in-out infinite}
+      }
+      @keyframes trace {0%,100%{stroke-dashoffset:1} 27%,92%{stroke-dashoffset:0}}
+      @keyframes traceNext {0%,12%,100%{stroke-dashoffset:1} 42%,92%{stroke-dashoffset:0}}
+      @keyframes scan {0%,41%{transform:translateX(-32px);opacity:0} 46%,75%{opacity:1} 80%,100%{transform:translateX(610px);opacity:0}}
+      @keyframes pulse {0%,100%{opacity:.2}50%{opacity:.55}}
+    </style>
+  </defs>
+  <rect width="1280" height="320" rx="22" fill="url(#surface)"/>
+  <g transform="translate(58 39) scale(.88)" fill="none" stroke="#77e4b9" stroke-linejoin="round" stroke-linecap="round" stroke-width="4">
+    <path d="M32 8l20 7v15q0 15-20 25Q12 45 12 30V15z"/>
+    <path stroke="#e8fff5" d="M20 34q12-24 9-4t7 1l7-7"/>
+  </g>
+  <text class="small" x="130" y="73" fill="#8ef3ca">COMPUTER VISION</text>
+  <text x="62" y="194" font-size="104" letter-spacing="-5" font-weight="700" fill="#f1fff9">SignGuard</text>
+  <text x="69" y="254" font-size="28" fill="#bbd8d5">Offline signature comparison</text>
+  <rect x="658" y="19" width="594" height="282" fill="url(#grid)"/>
+  <g stroke="#79bdab" opacity=".8" stroke-width="2" fill="none">
+    <path d="M703 63V37h26M1184 37h26v26M703 257v26h26M1184 283h26v-26"/>
+    <path stroke-opacity=".45" d="M718 139h476M718 261h476"/>
+  </g>
+  <g fill="#99ddce" class="small"><text x="731" y="101">01</text><text x="731" y="226">02</text></g>
+  <g class="ink" stroke="#78f0ba">
+    <path class="one" pathLength="1" d="M797 114C868 100 938 12 869 57S809 190 906 99 912 138 959 92 958 120 1009 96 995 137 1082 104L1163 85"/>
+    <path class="two" pathLength="1" stroke="#e8fff5" d="M797 237C885 208 931 134 870 181S819 314 910 221 919 261 959 216 953 254 1018 216 1004 252 1085 224L1163 210"/>
+  </g>
+  <g clip-path="url(#panel)">
+    <g class="scan" opacity="0"><rect x="603" y="37" width="100" height="246" fill="url(#sweep)"/><path d="M703 37V283" stroke="#9bffdd" stroke-width="2"/></g>
+  </g>
+  <circle class="status" cx="1209" cy="160" r="12" fill="#77e4b9" opacity=".25"/><circle cx="1209" cy="160" r="5" fill="#77e4b9"/>
+</svg>
