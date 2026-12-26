@@ -2,6 +2,7 @@
 import json, sys
 from datetime import datetime
 from pathlib import Path
+from zipfile import BadZipFile
 import numpy as np
 import torch
 from PySide6.QtCore import Qt
@@ -10,7 +11,7 @@ from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget, QLabel, QHBox
     QVBoxLayout, QPushButton, QFileDialog, QFrame, QComboBox, QListWidget, QMessageBox)
 from reportlab.pdfgen.canvas import Canvas
 from src.model import Siamese
-from src.data import ROOT, CACHE, preprocess
+from src.data import ROOT, CACHE, load, preprocess
 
 RESULT=ROOT/"results"
 REPORT=json.loads((RESULT/"metrics.json").read_text())
@@ -28,6 +29,15 @@ def model():
 def compare(net,a,b):
     images=torch.from_numpy(np.stack([a,b])).float()[:,None]/255
     return float(net(images[:1],images[1:]).sigmoid().item())
+
+
+def read_history(file):
+    """A missing or damaged history file must not stop the app from opening."""
+    try:rows=json.loads(file.read_text())
+    except (OSError,ValueError):return []
+    if not isinstance(rows,list):return []
+    return [e for e in rows if isinstance(e,dict) and isinstance(e.get("score"),(int,float))
+            and all(isinstance(e.get(k),str) for k in ("time","source","decision"))]
 
 
 def pdf(path,entry):
@@ -71,7 +81,7 @@ class Desk(QMainWindow):
             if path.exists():QFontDatabase.addApplicationFont(str(path))
         self.net=model()
         self.file=history or Path.home()/".signguard"/"history.json"
-        self.rows=json.loads(self.file.read_text()) if self.file.is_file() else []
+        self.rows=read_history(self.file)
         self.images=[None,None]
         self.views=[]
         self.captions=[]
@@ -115,6 +125,8 @@ class Desk(QMainWindow):
         self.demo=QComboBox()
         self.demo.addItems(["Choose a CEDAR example","Two genuine samples","Genuine and imitation","False acceptance example"])
         self.demo.setEnabled(CACHE.exists())
+        if not CACHE.is_file():
+            self.demo.setToolTip("See data/README.md to enable examples. Local scans work offline.")
         self.demo.activated.connect(self.example)
         title.addWidget(self.demo)
         layout.addWidget(text("Select two scans. Both previews show the normalized ink used by the network.","muted"))
@@ -197,7 +209,6 @@ class Desk(QMainWindow):
         if not path:return
         try:
             arr=preprocess(Path(path).read_bytes())
-            if np.count_nonzero(arr)>arr.size*.85:raise ValueError("Use dark ink on light paper.")
         except Exception as exc:
             QMessageBox.warning(self,"Unable to read image",str(exc))
             return
@@ -207,11 +218,24 @@ class Desk(QMainWindow):
 
     def example(self,n):
         if not n:return
-        with np.load(CACHE) as d:
-            self.source="CEDAR example"
-            for i,(label,sample) in enumerate([(0,1),{1:(0,2),2:(1,1),3:(1,2)}[n]]):
-                mask=(d['writer']==2)&(d['labels']==label)&(d['sample']==sample)
-                self.set_image(i,d['images'][mask][0],"CEDAR 02   /   "+("Imitation" if label else "Genuine")+"   "+str(sample))
+        try:
+            images, labels, writers, samples, _ = load()
+            selected = []
+            for label, sample in [(0,1), {1:(0,2),2:(1,1),3:(1,2)}[n]]:
+                mask = (writers == 2) & (labels == label) & (samples == sample)
+                scan = images[mask][0]
+                if scan.shape != (48, 96) or scan.dtype != np.uint8:
+                    raise ValueError("Invalid scan format")
+                kind = "Imitation" if label else "Genuine"
+                selected.append((scan, f"CEDAR 02   /   {kind}   {sample}"))
+        except (OSError, ValueError, IndexError, KeyError, EOFError, TypeError, BadZipFile):
+            self.demo.setCurrentIndex(0)
+            QMessageBox.warning(self, "Example unavailable",
+                                "Rebuild the CEDAR cache using data/README.md or choose local images.")
+            return
+        self.source="CEDAR example"
+        for i, (scan, caption) in enumerate(selected):
+            self.set_image(i, scan, caption)
 
     def evaluate(self):
         value=compare(self.net,*self.images)
@@ -222,9 +246,13 @@ class Desk(QMainWindow):
                         decision=decision,source=self.source)
         self.download.setEnabled(True)
         self.rows=[self.entry,*self.rows][:50]
-        self.file.parent.mkdir(exist_ok=True,parents=True)
-        self.file.write_text(json.dumps(self.rows,indent=2))
         self.render_log()
+        try:
+            self.file.parent.mkdir(exist_ok=True,parents=True)
+            self.file.write_text(json.dumps(self.rows,indent=2))
+        except OSError:
+            QMessageBox.warning(self,"History unavailable",
+                                "The comparison is ready, but the local history could not be saved.")
 
     def render_log(self):
         self.log.clear()

@@ -38,11 +38,17 @@ def download():
 def preprocess(raw):
     """Remove the paper background, crop to the ink, preserve aspect ratio."""
     with Image.open(BytesIO(raw)) as image:
+        if image.has_transparency_data:
+            # Transparent pixels are paper, not black ink.
+            image = image.convert("RGBA")
+            image = Image.alpha_composite(Image.new("RGBA", image.size, "white"), image)
         gray = np.asarray(image.convert("L"))
     ink = 255 - gray
     ys, xs = np.where(ink > 64)
     if len(xs) < 20:
         raise ValueError("Unreadable scan")
+    if len(xs) > ink.size * .5:
+        raise ValueError("Use dark ink on light paper.")
     ink = ink[ys.min():ys.max()+1, xs.min():xs.max()+1]
     ink = np.where(ink >= 36, ink, 0)
     scale = max(float(np.percentile(ink[ink > 0], 95)), 1)
